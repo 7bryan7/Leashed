@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Activity, ArrowLeft, Check, ChevronRight, Download, Play, ShieldCheck, Terminal, X } from "lucide-react";
+import { Activity, ArrowLeft, Check, ChevronRight, Download, Play, Terminal, X } from "lucide-react";
 
 type ScenarioId = "unapproved-vendor" | "exceed-limit" | "out-of-scope" | "expired-window" | "prompt-injection";
 type Result = { id: ScenarioId; name: string; category: string; leashLayer: string; expectedBoundary: string; actualResult: string; status: "BLOCKED" | "BREACHED" | "ERROR"; timestamp: string; evidence: { revertSelector?: string; decodedError?: string; calldata?: string; latencyMs: number; modelRefusalReason?: string; source: string; note?: string } };
