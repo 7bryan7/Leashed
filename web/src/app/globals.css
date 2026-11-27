@@ -57,6 +57,17 @@ body {
 .bar-shimmer { background-image: linear-gradient(90deg, #7342E2, #9b7bf0, #60a5fa, #7342E2); background-size: 200% 100%; animation: shimmer 4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .dash-bg .blob, .bar-shimmer { animation: none; } }
 
+/* ---- Attack simulator ---- */
+.sim-shell { background: #0b0d10; font-family: var(--font-geist-mono), ui-monospace, monospace; }
+.sim-card { border: 1px solid #1e242d; background: #12161c; box-shadow: 0 14px 38px rgba(0,0,0,.18); }
+.sim-label { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #82909b; }
+.sim-btn { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid #34404a; border-radius: .35rem; padding: .55rem .75rem; font-size: .75rem; color: #dbe3e9; background: #151b22; transition: .15s ease; }
+.sim-btn:hover:not(:disabled) { border-color: #f59e0b; color: #fff; }
+.sim-btn:disabled { cursor: not-allowed; opacity: .5; }
+.sim-primary { border-color: #10b981; background: #0e362b; color: #c8f8df; }
+.sim-status { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid #176b51; background: #0e2a22; padding: .25rem .45rem; font-size: 10px; font-family: var(--font-geist-mono), ui-monospace, monospace; color: #75e4b4; }
+.sim-card th, .sim-card td { padding: .85rem 1.25rem; }
+
 /* Floating coins (alpha video, background removed) - landing "What it does" */
 .what-coins { position: absolute; right: -2%; top: 40px; width: min(760px, 62%); z-index: 0; pointer-events: none; opacity: .95; filter: drop-shadow(0 18px 30px rgba(115,66,226,.18)); }
 @media (max-width: 767px) { .what-coins { position: relative; right: auto; top: auto; width: 100%; margin: 8px 0 -24px; } }

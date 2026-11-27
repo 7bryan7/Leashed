@@ -11,6 +11,7 @@ const GITHUB = "https://github.com/hackerjose25/QuoreHack";
 const NAV: { label: string; href: string }[] = [
   { label: "Vault", href: "/app" },
   { label: "Agent", href: "/app" },
+  { label: "Attack Simulator", href: "/simulator" },
   { label: "Leashes", href: "#what" },
   { label: "Security", href: `${GITHUB}/blob/main/docs/ARCHITECTURE.md#3-threat-model-what-we-claim-and-only-that` },
   { label: "GitHub", href: GITHUB },
@@ -227,7 +228,7 @@ function WhatItDoes() {
 
 function Footer() {
   const cols: [string, [string, string][]][] = [
-    ["Product", [["Dashboard", "/app"], ["AI agent", "/app"], ["What it does", "#what"]]],
+    ["Product", [["Dashboard", "/app"], ["AI agent", "/app"], ["Attack simulator", "/simulator"], ["What it does", "#what"]]],
     ["Resources", [["GitHub", GITHUB], ["Architecture", `${GITHUB}/blob/main/docs/ARCHITECTURE.md`], ["Build plan", `${GITHUB}/blob/main/docs/PLAN.md`]]],
     ["Network", [["Explorer", "https://explore.qore.network"], ["Vault contract", "https://explore.qore.network/address/0xeca1e419d4f4f3a11c38dfd377c4198b7b87d997"], ["fUSD token", "https://explore.qore.network/address/0x97143B771D34ddb9130b807b135Ae675A5a963CA"]]],
   ];
