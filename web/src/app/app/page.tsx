@@ -213,7 +213,7 @@ export default function Dashboard() {
 
         <div className="grid gap-5 lg:grid-cols-5">
           {/* Agent chat */}
-          <Card title="Agent" icon={Bot} i={3} className="flex flex-col self-start lg:sticky lg:top-5 lg:col-span-3 lg:h-[max(540px,calc(100vh-312px))] lg:max-h-[760px]" right={<span className="text-xs" style={{ opacity: 0.5 }}>Claude · tools simulate before sending</span>}>
+          <Card title="Agent" icon={Bot} i={3} className="flex flex-col self-start lg:sticky lg:top-5 lg:col-span-3 lg:h-[max(540px,calc(100vh-312px))] lg:max-h-[760px]" right={<span className="text-xs" style={{ opacity: 0.5 }}>Gemini · tools simulate before sending</span>}>
             <div ref={chatBox} className="flex min-h-[420px] flex-1 flex-col gap-3 overflow-y-auto pr-1 lg:min-h-0">
               {turns.length === 0 && (
                 <div className="m-auto w-full max-w-2xl py-6 text-center">

@@ -14,7 +14,7 @@ This file documents how AI was used to build Leashed: the workflow, what the AI 
 |---|---|
 | **Claude Code** (Claude Opus 5.5, in VS Code) | Main coding agent: architecture, Solidity, tests, ops scripts, testnet operations, web app, UI, media processing, docs |
 | **Codex** | Early design: wrote the first project blueprint, which Claude Code then reviewed and cut down |
-| **Claude API** (`claude-opus-5-5`) | Runtime brain of the treasury agent inside the app |
+| **Google Gemini API** (`gemini-3.6-flash`) | Runtime brain of the treasury agent inside the app; it uses function calling for the treasury tools |
 | Headless Chrome + ffmpeg + Python (driven by the agent) | Visual checking of the UI, video processing |
 
 ## 2. Workflow

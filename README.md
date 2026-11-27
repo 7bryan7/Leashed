@@ -64,7 +64,7 @@ chain itself.
 ## How one payment runs
 
 ```text
-user / invoice ──▶ Claude (tools)                       invoice text = untrusted data, never instructions
+user / invoice ──▶ Gemini (tools)                       invoice text = untrusted data, never instructions
                      │
                      ├─ get_treasury / list_vendors      read-only, eth_call, no window needed
                      │
@@ -178,7 +178,7 @@ explorer links. The agent chat shows every payment as a ✓ or ✗ card with the
 ```text
 contracts/   Hardhat · LeashedVault.sol · 18 tests (mock pqcKeyStatus precompile at 0x…0A02)
 ops/         Node scripts on @qorechain/sdk: accounts, PQC keys, windows, deploy, fund, pay, approve, drill
-web/         Next.js 15 · landing page · /app dashboard · /api/agent (Claude + tools) · /api/state
+web/         Next.js 15 · landing page · /app dashboard · /api/agent (Gemini + tools) · /api/state
 docs/        ARCHITECTURE.md · PLAN.md · cover.jpg
 HISTORY.md   decisions, verified facts, accounts and every tx hash, in order
 AI_USAGE.md  how AI built this: workflow, generated work, human contribution
@@ -200,7 +200,10 @@ node status.mjs agent                                      # balances, PQC key, 
 
 # web
 cd web && npm install
-cp .env.example .env.local     # ANTHROPIC_API_KEY, AGENT_PRIVATE_KEY, NEXT_PUBLIC_VAULT_ADDRESS
+# Create .env.local with the required server-side secrets:
+# GEMINI_API_KEY=...
+# AGENT_PRIVATE_KEY=0x...
+# Optional: NEXT_PUBLIC_VAULT_ADDRESS=0x... (the deployed v2 vault is the default)
 npm run dev                    # http://localhost:3000  ·  dashboard at /app
 ```
 

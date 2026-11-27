@@ -43,24 +43,21 @@ Non-claims: we do not claim payload confidentiality of amounts/addresses (public
 ```
 Browser (Next.js on Vercel)
  ├─ Dashboard / Chat / Vendors / Approvals / Security / Audit
- ├─ QoreX connect (owner)
- └─ PQ signing (owner): @qorechain/sdk / @qorechain/pqc  → open/close agent window, approvals
+ └─ Owner actions currently run through `ops/` scripts; browser PQ signing is planned
         │
 Vercel API routes (serverless)
- ├─ /api/agent     Claude + tools: getBalance, listVendors, getPolicy, proposePayment, executePayment
- ├─ /api/window    read agent window status (REST /qorechain/pqc/v1/evm_window/{addr})
- ├─ /api/cron/dca  Vercel Cron (daily) → scheduled payments
- └─ /api/events    index vault events + blocked attempts
+ ├─ /api/agent     Gemini + tools: get_treasury, list_vendors, list_requests, get_history, propose_payment, execute_approved
+ └─ /api/state     reads treasury, vendors, requests, history and agent-window state
         │  (agent ECDSA key, server-only env)
 QoreChain testnet
  ├─ EVM: LeashedVault.sol (holds fUSD), fUSD ERC-20
  └─ Cosmos: x/pqc (key registration, EVM windows)
-Storage: Upstash Redis (chat history, blocked-attempt log, invoice envelopes)
+Planned storage: Upstash Redis (chat history, blocked-attempt log, invoice envelopes)
 ```
 
 ### Agent tool permissions
-Read tools: `getTreasury`, `getPolicy`, `listVendors`, `getWindowStatus`, `getHistory`.
-Write tools: `proposePayment(vendorId, amount, memo)` → **pre-check via `eth_call` (free, no window needed)** → if it would revert, log a *blocked attempt* with reason; else `executePayment`. Above threshold → creates a pending request for owner approval.
+Read tools: `get_treasury`, `list_vendors`, `list_requests`, `get_history`.
+Write tools: `propose_payment(vendor, amount, memo)` → **pre-check via `eth_call` (free, no window needed)** → either pays within the approval threshold or creates a pending request. `execute_approved(requestId)` executes an owner-approved request.
 Invoice text is passed to the model as **untrusted data** (quoted, never as instructions). The contract is the security boundary; the LLM check is UX only.
 
 ### Blocked-attempt evidence
